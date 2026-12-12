@@ -1,5 +1,7 @@
 # Riot TFT MCP
 
+<img src="assets/banner.png" alt="Riot TFT MCP" width="100%">
+
 MCP server for [Teamfight Tactics](https://developer.riotgames.com/docs/tft). An agent calls a tool. The server calls the official Riot API and returns a compact result.
 
 Works with any client that speaks stdio MCP, including Claude Desktop, Cursor, and Grok.
