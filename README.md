@@ -28,6 +28,10 @@ Sources: [TFT docs](https://developer.riotgames.com/docs/tft), [API reference](h
 
 Python 3.11+ and [uv](https://docs.astral.sh/uv/). The current release is `v0.1.1`.
 
+Clone into a folder you will paste into the client config. These examples use `/path/repo` for that folder and `/path/uv` for the `uv` program. Replace both with full paths. Do not use `~`. Claude does not expand it.
+
+macOS and Linux, in bash or zsh:
+
 ```bash
 git clone \
 https://github.com/\
@@ -39,7 +43,22 @@ v0.1.1
 uv sync
 ```
 
-Start the server:
+On Windows, open Git Bash and run the same block. In PowerShell the line break is a backtick, not `\`.
+
+Find `uv`. A Dock or Start Menu app often cannot see the shell `PATH`, so the client needs the full program path.
+
+```bash
+# macOS or Linux
+which uv
+```
+
+```bat
+where.exe uv
+```
+
+The folder you pass as `--directory` must contain `pyproject.toml`.
+
+You can start the server by hand to see that it waits:
 
 ```bash
 export RIOT_API_KEY=\
@@ -48,21 +67,24 @@ uv run \
 riot-tft-mcp
 ```
 
-A blank terminal means the server is waiting for a client. It prints nothing until a client connects.
+A blank terminal means it is waiting for a client. It prints nothing until one connects. Quit it with Ctrl-C before you attach a client. The client starts its own process.
 
 ## Client config
 
-Point `--directory` at your clone. Put the key in `env`.
+`TFT_LOCALE` picks the Data Dragon language. The default is `en_US`. A missing locale file falls back to `en_US`. `vi_VN` works when Dragon has that file.
+
+Use the same JSON for Claude Desktop and Cursor. If the file already has `mcpServers`, add `riot-tft` inside it. Do not delete the other servers.
 
 ```json
 {
   "mcpServers": {
     "riot-tft": {
-      "command": "uv",
+      "command":
+        "/path/uv",
       "args": [
         "run",
         "--directory",
-        "~/Riot-TFT-MCP",
+        "/path/repo",
         "riot-tft-mcp"
       ],
       "env": {
@@ -76,7 +98,52 @@ Point `--directory` at your clone. Put the key in `env`.
 }
 ```
 
-`TFT_LOCALE` picks the Data Dragon language. The default is `en_US`. If that locale file is missing, the server uses `en_US`. `vi_VN` works when Dragon has the file.
+Claude Desktop reads one file:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+Cursor reads `~/.cursor/mcp.json` for every project, or `.cursor/mcp.json` inside one project.
+
+Grok does not read that JSON. Add the server from a shell. This writes `~/.grok/config.toml`.
+
+```bash
+grok mcp add \
+riot-tft \
+-e RIOT_API_KEY=RGAPI-... \
+-e TFT_LOCALE=en_US \
+-- /path/uv run \
+--directory \
+/path/repo \
+riot-tft-mcp
+```
+
+The same entry by hand:
+
+```toml
+[[mcp_servers]]
+name = "riot-tft"
+command = "/path/uv"
+args = [
+  "run",
+  "--directory",
+  "/path/repo",
+  "riot-tft-mcp",
+]
+env = [
+  "RIOT_API_KEY=RGAPI-...",
+  "TFT_LOCALE=en_US",
+]
+```
+
+## Restart and check
+
+Quit the app, then open it again. On macOS, closing the window can leave Claude running, so use Quit. For Grok, start a new session. `grok mcp list` should show `riot-tft`.
+
+The client is ready when it lists these tools: `tft_player`, `tft_recent_matches`, `tft_match`, `tft_ladder`, `tft_status`, `tft_in_game`, `tft_static`.
+
+A call to `tft_status` with platform `na1` is a good first check. `401` or `403` with a Riot message means the key is missing or expired. `403` and `error code: 1010` means the request never reached Riot. Use release `v0.1.1` or newer.
 
 ## What a tool returns
 
