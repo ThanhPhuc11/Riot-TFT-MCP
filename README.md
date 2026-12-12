@@ -63,7 +63,9 @@ A blank terminal means it is waiting for a client. It prints nothing until one c
 
 `TFT_LOCALE` picks the Data Dragon language. The default is `en_US`. A missing locale file falls back to `en_US`. `vi_VN` works when Dragon has that file.
 
-The example below is Claude Code. Run it from a shell, outside the chat. It writes `~/.claude.json` and leaves any other server in place.
+Run one command from a shell, outside the chat. Each client writes its own file and leaves other servers in place. Then start a new session.
+
+### Claude Code
 
 ```bash
 claude mcp add --scope user --transport stdio riot-tft \
@@ -72,17 +74,40 @@ claude mcp add --scope user --transport stdio riot-tft \
   -- /path/uv run --directory /path/repo riot-tft-mcp
 ```
 
-`claude mcp list` should show `riot-tft`. Start a new Claude Code session.
+Writes `~/.claude.json`. `claude mcp list` should show `riot-tft`.
 
-Codex, Antigravity, and Grok use the same paths and the same two environment variables. Only the command name and the config file change.
+### Codex
 
-| Client | Command | File |
-| --- | --- | --- |
-| Codex | `codex mcp add` | `~/.codex/config.toml` |
-| Antigravity | `agy mcp add` | `~/.gemini/config/mcp_config.json` |
-| Grok | `grok mcp add` | `~/.grok/config.toml` |
+```bash
+codex mcp add riot-tft \
+  --env RIOT_API_KEY=RGAPI-... \
+  --env TFT_LOCALE=en_US \
+  -- /path/uv run --directory /path/repo riot-tft-mcp
+```
 
-Codex takes `--env KEY=value`. Antigravity and Grok take `-e KEY=value`. Put the `uv` command after `--`, as in the Claude example. Then start a new session.
+Writes `~/.codex/config.toml`. A trusted project can use `.codex/config.toml` instead. `codex mcp list` should show `riot-tft`.
+
+### Antigravity
+
+```bash
+agy mcp add riot-tft \
+  -e RIOT_API_KEY=RGAPI-... \
+  -e TFT_LOCALE=en_US \
+  -- /path/uv run --directory /path/repo riot-tft-mcp
+```
+
+Writes `~/.gemini/config/mcp_config.json`. One workspace can use `.agents/mcp_config.json` instead. `agy mcp list` should show `riot-tft`.
+
+### Grok
+
+```bash
+grok mcp add riot-tft \
+  -e RIOT_API_KEY=RGAPI-... \
+  -e TFT_LOCALE=en_US \
+  -- /path/uv run --directory /path/repo riot-tft-mcp
+```
+
+Writes `~/.grok/config.toml`. `grok mcp list` should show `riot-tft`.
 
 ## Check
 
