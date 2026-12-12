@@ -140,12 +140,12 @@ A development key allows about 20 requests per second and 100 requests per 2 min
 
 ## Tests
 
-`tests/test_core.py` checks routing and the match summary. It does not call Riot. GitHub Actions runs it on every push and pull request.
+Tests mock Riot. They do not use a key. CI runs them on Python 3.11 and 3.13 for pull requests and for `main`.
 
 ```bash
 uv run python -m \
-unittest \
-tests.test_core -q
+unittest discover \
+-s tests -q
 ```
 
 ## License

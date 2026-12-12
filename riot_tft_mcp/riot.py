@@ -42,6 +42,8 @@ APEX = ("CHALLENGER", "GRANDMASTER", "MASTER")
 DIVISIONS = ("I", "II", "III", "IV")
 
 DDRAGON = "https://ddragon.leagueoflegends.com"
+# Cloudflare answers the default Python urllib agent with 403 error 1010.
+USER_AGENT = "riot-tft-mcp/0.1.0"
 
 
 class RiotError(Exception):
@@ -85,11 +87,18 @@ def _account_cluster(shard: str | None) -> str:
     return ACCOUNT_CLUSTER[PLATFORM_REGION[platform(shard)]]
 
 
+def _headers(with_key: bool) -> dict[str, str]:
+    headers = {"User-Agent": USER_AGENT}
+    if with_key:
+        headers["X-Riot-Token"] = api_key()
+    return headers
+
+
 def _get(url: str, params: dict | None = None) -> object:
     if params:
         query = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
         url = f"{url}?{query}"
-    request = urllib.request.Request(url, headers={"X-Riot-Token": api_key()})
+    request = urllib.request.Request(url, headers=_headers(True))
     for attempt in range(2):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
@@ -108,7 +117,7 @@ def _get(url: str, params: dict | None = None) -> object:
 
 
 def _public_get(url: str) -> object:
-    request = urllib.request.Request(url)
+    request = urllib.request.Request(url, headers=_headers(False))
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             return json.load(response)

@@ -1,6 +1,6 @@
 import unittest
 
-from riot_tft_mcp.riot import PLATFORM_REGION, match_platform, parse_riot_id, platform
+from riot_tft_mcp.riot import PLATFORM_REGION, _headers, match_platform, parse_riot_id, platform
 from riot_tft_mcp.riot import RiotError
 from riot_tft_mcp.summary import search_static, summarize_match
 
@@ -62,6 +62,11 @@ class RoutingTest(unittest.TestCase):
     def test_parse_riot_id_rejects_bare_name(self):
         with self.assertRaises(RiotError):
             parse_riot_id("onlyname")
+
+    def test_cloudflare_user_agent(self):
+        headers = _headers(False)
+        self.assertIn("riot-tft-mcp", headers["User-Agent"])
+        self.assertNotIn("X-Riot-Token", headers)
 
     def test_sea_and_me(self):
         self.assertEqual(PLATFORM_REGION[platform("vn2")], "sea")
