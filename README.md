@@ -215,6 +215,10 @@ Tests mock Riot. They do not use a key. CI runs them on Python 3.11 and 3.13 for
 uv run python -m unittest discover -s tests -q
 ```
 
+## Try it on Glama
+
+[Glama](https://glama.ai/mcp/servers/ThanhPhuc11/Riot-TFT-MCP) lists this server. Browse the tools, check the quality score, and test it in the [MCP Inspector](https://glama.ai/mcp/inspector) before you install.
+
 ## License
 
 The code is [MIT](LICENSE). Riot's own terms still cover the API, the game data, and your key.

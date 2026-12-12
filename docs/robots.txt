@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thanhphuc11.github.io/Riot-TFT-MCP/sitemap.xml
