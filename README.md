@@ -28,7 +28,7 @@ Sources: [TFT docs](https://developer.riotgames.com/docs/tft), [API reference](h
 
 Python 3.11+ and [uv](https://docs.astral.sh/uv/). The current release is `v0.1.1`.
 
-Clone into a folder you will paste into the client config. These examples use `/path/repo` for that folder and `/path/uv` for the `uv` program. Replace both with full paths. Do not use `~`. These clients do not all expand it.
+Clone into a folder you will paste into the client config. The commands below use `/path/uv` for the `uv` program and `/path/repo` for that folder. Replace both with full paths from the lists under Paths. Do not use `~`. These clients do not all expand it.
 
 ```bash
 git clone https://github.com/ThanhPhuc11/Riot-TFT-MCP.git
@@ -40,7 +40,6 @@ uv sync
 Find `uv`. A Dock or Start Menu app often cannot see the shell `PATH`, so the client needs the full program path.
 
 ```bash
-# macOS or Linux
 which uv
 ```
 
@@ -48,12 +47,39 @@ which uv
 where.exe uv
 ```
 
-The folder you pass as `--directory` must contain `pyproject.toml`.
+### Paths
 
-You can start the server by hand to see that it waits:
+The folder you pass as `--directory` must contain `pyproject.toml`. In the client command, write Windows paths with `/`, for example `C:/Users/you/Riot-TFT-MCP`. A backslash is easy to lose inside the command.
+
+macOS and Linux, after `which uv`:
+
+```text
+/Users/you/.local/bin/uv
+/Users/you/Riot-TFT-MCP
+```
+
+Windows, after `where.exe uv`. `uv.exe` is the program:
+
+```text
+C:/Users/you/.local/bin/uv.exe
+C:/Users/you/Riot-TFT-MCP
+```
+
+`~` in a config path means your user folder. On Windows that folder is `%USERPROFILE%`.
+
+You can start the server by hand to see that it waits.
+
+macOS and Linux:
 
 ```bash
 export RIOT_API_KEY=RGAPI-...
+uv run riot-tft-mcp
+```
+
+Windows PowerShell:
+
+```powershell
+$env:RIOT_API_KEY="RGAPI-..."
 uv run riot-tft-mcp
 ```
 
@@ -63,7 +89,7 @@ A blank terminal means it is waiting for a client. It prints nothing until one c
 
 `TFT_LOCALE` picks the Data Dragon language. The default is `en_US`. A missing locale file falls back to `en_US`. `vi_VN` works when Dragon has that file.
 
-Run one command from a shell, outside the chat. Each client writes its own file and leaves other servers in place. Then start a new session.
+Run one command from a shell, outside the chat. Each client writes its own file and leaves other servers in place. Then start a new session. The `\` at the end of a line is bash syntax. In PowerShell, paste the command as one line and delete those backslashes.
 
 ### Claude Code
 
