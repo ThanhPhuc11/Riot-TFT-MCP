@@ -63,9 +63,7 @@ A blank terminal means it is waiting for a client. It prints nothing until one c
 
 `TFT_LOCALE` picks the Data Dragon language. The default is `en_US`. A missing locale file falls back to `en_US`. `vi_VN` works when Dragon has that file.
 
-Run one command below from a shell, outside the chat. Each client stores the server in its own file. Add `riot-tft` next to servers you already have. Do not replace the whole file.
-
-### Claude Code
+The example below is Claude Code. Run it from a shell, outside the chat. It writes `~/.claude.json` and leaves any other server in place.
 
 ```bash
 claude mcp add --scope user --transport stdio riot-tft \
@@ -74,46 +72,21 @@ claude mcp add --scope user --transport stdio riot-tft \
   -- /path/uv run --directory /path/repo riot-tft-mcp
 ```
 
-This writes your user entry in `~/.claude.json`. `claude mcp list` should show `riot-tft`. Start a new Claude Code session.
+`claude mcp list` should show `riot-tft`. Start a new Claude Code session.
 
-### Codex
+Codex, Antigravity, and Grok use the same paths and the same two environment variables. Only the command name and the config file change.
 
-```bash
-codex mcp add riot-tft \
-  --env RIOT_API_KEY=RGAPI-... \
-  --env TFT_LOCALE=en_US \
-  -- /path/uv run --directory /path/repo riot-tft-mcp
-```
+| Client | Command | File |
+| --- | --- | --- |
+| Codex | `codex mcp add` | `~/.codex/config.toml` |
+| Antigravity | `agy mcp add` | `~/.gemini/config/mcp_config.json` |
+| Grok | `grok mcp add` | `~/.grok/config.toml` |
 
-This writes `[mcp_servers.riot-tft]` in `~/.codex/config.toml`. A trusted project can use `.codex/config.toml` instead. `codex mcp list` should show `riot-tft`. Start a new Codex session.
-
-### Antigravity
-
-```bash
-agy mcp add riot-tft \
-  -e RIOT_API_KEY=RGAPI-... \
-  -e TFT_LOCALE=en_US \
-  -- /path/uv run --directory /path/repo riot-tft-mcp
-```
-
-This writes `~/.gemini/config/mcp_config.json`. One workspace can use `.agents/mcp_config.json` instead. In the app, open MCP Servers and choose View raw config if you edit the file by hand. `agy mcp list` should show `riot-tft`. Start a new Antigravity session.
-
-### Grok
-
-```bash
-grok mcp add riot-tft \
-  -e RIOT_API_KEY=RGAPI-... \
-  -e TFT_LOCALE=en_US \
-  -- /path/uv run --directory /path/repo riot-tft-mcp
-```
-
-This writes `~/.grok/config.toml`. `grok mcp list` should show `riot-tft`. Start a new Grok session.
+Codex takes `--env KEY=value`. Antigravity and Grok take `-e KEY=value`. Put the `uv` command after `--`, as in the Claude example. Then start a new session.
 
 ## Check
 
 The client is ready when it lists these tools: `tft_player`, `tft_recent_matches`, `tft_match`, `tft_ladder`, `tft_status`, `tft_in_game`, `tft_static`.
-
-A call to `tft_status` with platform `na1` is a good first check. `401` or `403` with a Riot message means the key is missing or expired. `403` and `error code: 1010` means the request never reached Riot. Use release `v0.1.1` or newer.
 
 A call to `tft_status` with platform `na1` is a good first check. `401` or `403` with a Riot message means the key is missing or expired. `403` and `error code: 1010` means the request never reached Riot. Use release `v0.1.1` or newer.
 
