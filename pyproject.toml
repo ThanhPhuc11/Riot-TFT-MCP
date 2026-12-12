@@ -1,7 +1,7 @@
 [project]
 name = "riot-tft-mcp"
 version = "0.1.0"
-description = "Personal MCP server for the Riot Teamfight Tactics API."
+description = "MCP server for the Riot Teamfight Tactics API."
 requires-python = ">=3.11"
 dependencies = ["mcp>=2"]
 

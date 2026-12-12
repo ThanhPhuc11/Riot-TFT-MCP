@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Riot TFT docs
+    url: https://developer.riotgames.com/docs/tft
+    about: Questions about Riot's own API belong in the official docs.
