@@ -13,6 +13,8 @@ MCP server for [Teamfight Tactics](https://developer.riotgames.com/docs/tft). An
 
 Bring your own Riot API key. A development key expires after 24 hours.
 
+Project page: <https://thanhphuc11.github.io/Riot-TFT-MCP/>.
+
 Works with Claude Code, Codex, Antigravity, and Grok over stdio.
 
 Sources: [TFT docs](https://developer.riotgames.com/docs/tft), [API reference](https://developer.riotgames.com/apis).

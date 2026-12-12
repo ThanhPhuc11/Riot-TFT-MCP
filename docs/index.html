@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riot TFT MCP</title>
+  <meta name="description" content="Riot TFT MCP is an MCP server for Teamfight Tactics. An agent calls a tool. The server calls the official Riot API with your own key.">
+  <link rel="canonical" href="https://thanhphuc11.github.io/Riot-TFT-MCP/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='28' fill='%230B1220'/%3E%3Cpolygon points='128,46 196,86 196,166 128,206 60,166 60,86' fill='none' stroke='%23C8AA6E' stroke-width='8'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Riot TFT MCP">
+  <meta property="og:description" content="An MCP server for Teamfight Tactics. The server calls the official Riot API with your own key.">
+  <meta property="og:url" content="https://thanhphuc11.github.io/Riot-TFT-MCP/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://github.com/ThanhPhuc11/Riot-TFT-MCP/raw/main/assets/mark.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Riot TFT MCP",
+    "description": "MCP server for the Riot Teamfight Tactics API.",
+    "url": "https://thanhphuc11.github.io/Riot-TFT-MCP/",
+    "codeRepository": "https://github.com/ThanhPhuc11/Riot-TFT-MCP",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.11+",
+    "license": "https://opensource.org/license/mit",
+    "softwareVersion": "0.1.1",
+    "isPartOf": "https://modelcontextprotocol.io"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --ink: #e7e2d6;
+      --muted: #b7b1a4;
+      --line: #243044;
+      --gold: #c8aa6e;
+      --link: #e2c98a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+    }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    a { color: var(--link); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0.75rem 0 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+    p, li { color: var(--ink); }
+    .mark { display: block; }
+    .note, .muted { color: var(--muted); }
+    .note { margin: 0; font-size: 0.95rem; }
+    pre {
+      overflow-x: auto;
+      padding: 0.9rem 1rem;
+      background: #070c16;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); }
+    th { color: var(--gold); font-weight: 600; }
+    .wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="mark" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="Riot TFT MCP">
+      <rect width="256" height="256" rx="28" fill="#0B1220"/>
+      <polygon points="128,46 196,86 196,166 128,206 60,166 60,86" fill="none" stroke="#C8AA6E" stroke-width="8"/>
+      <polygon points="128,78 168,102 168,150 128,174 88,150 88,102" fill="none" stroke="#3D6F6A" stroke-width="6"/>
+    </svg>
+    <h1>Riot TFT MCP</h1>
+    <p>An MCP server for Teamfight Tactics. An agent calls a tool. The server calls the official Riot API and returns a short result.</p>
+    <p class="note">Unofficial project. Not affiliated with Riot Games. You bring a personal API key. A development key expires after 24 hours.</p>
+    <p class="muted">Release v0.1.1 · Python 3.11+ · stdio · <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP/blob/main/LICENSE">MIT</a></p>
+
+    <h2>Install</h2>
+    <p>Python 3.11+ and <a href="https://docs.astral.sh/uv/">uv</a>. Client setup for Claude Code, Codex, Antigravity, and Grok is in the <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP#install">README</a>.</p>
+    <pre><code>git clone https://github.com/ThanhPhuc11/Riot-TFT-MCP.git
+cd Riot-TFT-MCP
+git switch --detach v0.1.1
+uv sync</code></pre>
+
+    <h2>Tools</h2>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Returns</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>tft_player</code></td><td>Riot ID <code>Name#TAG</code> to puuid, level, and rank.</td></tr>
+          <tr><td><code>tft_recent_matches</code></td><td>Last 1–10 games, and that player's board.</td></tr>
+          <tr><td><code>tft_match</code></td><td>One match id, such as <code>VN2_123</code>, for all eight players.</td></tr>
+          <tr><td><code>tft_ladder</code></td><td>Challenger, one tier page, or the Hyper Roll top. At most 25 rows.</td></tr>
+          <tr><td><code>tft_status</code></td><td>Incidents and maintenance for one shard.</td></tr>
+          <tr><td><code>tft_in_game</code></td><td>Whether this player is in a game. It does not list opponents.</td></tr>
+          <tr><td><code>tft_static</code></td><td>A champion, trait, item, augment, or queue from Data Dragon.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Example</h2>
+    <p><code>tft_player</code> for <code>Player#TFT</code> on <code>vn2</code>. These values are an example, not a live player.</p>
+    <pre><code>{
+  "gameName": "Player",
+  "tagLine": "TFT",
+  "platform": "VN2",
+  "region": "sea",
+  "summonerLevel": 42,
+  "league": [
+    {
+      "queueType": "RANKED_TFT",
+      "tier": "GOLD",
+      "rank": "II",
+      "leaguePoints": 48,
+      "wins": 20
+    }
+  ]
+}</code></pre>
+
+    <h2>Source</h2>
+    <p>Code: <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP">github.com/ThanhPhuc11/Riot-TFT-MCP</a>. Riot docs: <a href="https://developer.riotgames.com/docs/tft">Teamfight Tactics</a>, <a href="https://developer.riotgames.com/apis">API reference</a>.</p>
+  </main>
+</body>
+</html>
