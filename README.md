@@ -1,8 +1,15 @@
 # <img src="assets/mark.png" width="48" height="48" alt=""> Riot TFT MCP
 
-[![Tests](https://github.com/ThanhPhuc11/Riot-TFT-MCP/actions/workflows/test.yml/badge.svg)](https://github.com/ThanhPhuc11/Riot-TFT-MCP/actions/workflows/test.yml)
-
 MCP server for [Teamfight Tactics](https://developer.riotgames.com/docs/tft). An agent calls a tool. The server calls the official Riot API and returns a short result.
+
+<p>
+  <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP/releases/latest"><img src="https://img.shields.io/github/v/release/ThanhPhuc11/Riot-TFT-MCP?label=release&color=orange" alt="release"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-%3E%3D3.11-brightgreen" alt="Python 3.11+"></a>
+  <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-compatible-purple" alt="MCP compatible"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP/actions/workflows/test.yml"><img src="https://github.com/ThanhPhuc11/Riot-TFT-MCP/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="https://developer.riotgames.com/docs/tft"><img src="https://img.shields.io/badge/Riot_API-personal_key-C8AA6E" alt="Riot API personal key"></a>
+</p>
 
 Bring your own Riot API key. A development key expires after 24 hours.
 
