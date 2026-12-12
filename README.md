@@ -13,7 +13,7 @@ MCP server for [Teamfight Tactics](https://developer.riotgames.com/docs/tft). An
 
 Bring your own Riot API key. A development key expires after 24 hours.
 
-Works with any client that speaks MCP over stdio, including Claude Desktop, Cursor, and Grok.
+Works with Claude Code, Codex, Antigravity, and Grok over stdio.
 
 Sources: [TFT docs](https://developer.riotgames.com/docs/tft), [API reference](https://developer.riotgames.com/apis).
 
@@ -28,7 +28,7 @@ Sources: [TFT docs](https://developer.riotgames.com/docs/tft), [API reference](h
 
 Python 3.11+ and [uv](https://docs.astral.sh/uv/). The current release is `v0.1.1`.
 
-Clone into a folder you will paste into the client config. These examples use `/path/repo` for that folder and `/path/uv` for the `uv` program. Replace both with full paths. Do not use `~`. Claude does not expand it.
+Clone into a folder you will paste into the client config. These examples use `/path/repo` for that folder and `/path/uv` for the `uv` program. Replace both with full paths. Do not use `~`. These clients do not all expand it.
 
 ```bash
 git clone https://github.com/ThanhPhuc11/Riot-TFT-MCP.git
@@ -63,32 +63,42 @@ A blank terminal means it is waiting for a client. It prints nothing until one c
 
 `TFT_LOCALE` picks the Data Dragon language. The default is `en_US`. A missing locale file falls back to `en_US`. `vi_VN` works when Dragon has that file.
 
-Use the same JSON for Claude Desktop and Cursor. If the file already has `mcpServers`, add `riot-tft` inside it. Do not delete the other servers.
+Run one command below from a shell, outside the chat. Each client stores the server in its own file. Add `riot-tft` next to servers you already have. Do not replace the whole file.
 
-```json
-{
-  "mcpServers": {
-    "riot-tft": {
-      "command": "/path/uv",
-      "args": ["run", "--directory", "/path/repo", "riot-tft-mcp"],
-      "env": {
-        "RIOT_API_KEY": "RGAPI-...",
-        "TFT_LOCALE": "en_US"
-      }
-    }
-  }
-}
+### Claude Code
+
+```bash
+claude mcp add --scope user --transport stdio riot-tft \
+  -e RIOT_API_KEY=RGAPI-... \
+  -e TFT_LOCALE=en_US \
+  -- /path/uv run --directory /path/repo riot-tft-mcp
 ```
 
-Claude Desktop reads one file:
+This writes your user entry in `~/.claude.json`. `claude mcp list` should show `riot-tft`. Start a new Claude Code session.
 
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-- Linux: `~/.config/Claude/claude_desktop_config.json`
+### Codex
 
-Cursor reads `~/.cursor/mcp.json` for every project, or `.cursor/mcp.json` inside one project.
+```bash
+codex mcp add riot-tft \
+  --env RIOT_API_KEY=RGAPI-... \
+  --env TFT_LOCALE=en_US \
+  -- /path/uv run --directory /path/repo riot-tft-mcp
+```
 
-Grok does not read that JSON. Add the server from a shell. This writes `~/.grok/config.toml`.
+This writes `[mcp_servers.riot-tft]` in `~/.codex/config.toml`. A trusted project can use `.codex/config.toml` instead. `codex mcp list` should show `riot-tft`. Start a new Codex session.
+
+### Antigravity
+
+```bash
+agy mcp add riot-tft \
+  -e RIOT_API_KEY=RGAPI-... \
+  -e TFT_LOCALE=en_US \
+  -- /path/uv run --directory /path/repo riot-tft-mcp
+```
+
+This writes `~/.gemini/config/mcp_config.json`. One workspace can use `.agents/mcp_config.json` instead. In the app, open MCP Servers and choose View raw config if you edit the file by hand. `agy mcp list` should show `riot-tft`. Start a new Antigravity session.
+
+### Grok
 
 ```bash
 grok mcp add riot-tft \
@@ -97,29 +107,13 @@ grok mcp add riot-tft \
   -- /path/uv run --directory /path/repo riot-tft-mcp
 ```
 
-The same entry by hand:
+This writes `~/.grok/config.toml`. `grok mcp list` should show `riot-tft`. Start a new Grok session.
 
-```toml
-[[mcp_servers]]
-name = "riot-tft"
-command = "/path/uv"
-args = [
-  "run",
-  "--directory",
-  "/path/repo",
-  "riot-tft-mcp",
-]
-env = [
-  "RIOT_API_KEY=RGAPI-...",
-  "TFT_LOCALE=en_US",
-]
-```
-
-## Restart and check
-
-Quit the app, then open it again. On macOS, closing the window can leave Claude running, so use Quit. For Grok, start a new session. `grok mcp list` should show `riot-tft`.
+## Check
 
 The client is ready when it lists these tools: `tft_player`, `tft_recent_matches`, `tft_match`, `tft_ladder`, `tft_status`, `tft_in_game`, `tft_static`.
+
+A call to `tft_status` with platform `na1` is a good first check. `401` or `403` with a Riot message means the key is missing or expired. `403` and `error code: 1010` means the request never reached Riot. Use release `v0.1.1` or newer.
 
 A call to `tft_status` with platform `na1` is a good first check. `401` or `403` with a Riot message means the key is missing or expired. `403` and `error code: 1010` means the request never reached Riot. Use release `v0.1.1` or newer.
 
