@@ -22,17 +22,23 @@ Sources: [TFT docs](https://developer.riotgames.com/docs/tft), [API reference](h
 Python 3.11+ and [uv](https://docs.astral.sh/uv/). The current release is `v0.1.0`.
 
 ```bash
-git clone https://github.com/ThanhPhuc11/Riot-TFT-MCP.git
+git clone \
+https://github.com/\
+ThanhPhuc11/\
+Riot-TFT-MCP.git
 cd Riot-TFT-MCP
-git switch --detach v0.1.0
+git switch --detach \
+v0.1.0
 uv sync
 ```
 
 Start the server:
 
 ```bash
-export RIOT_API_KEY=RGAPI-...
-uv run riot-tft-mcp
+export RIOT_API_KEY=\
+RGAPI-...
+uv run \
+riot-tft-mcp
 ```
 
 A blank terminal means the server is waiting for a client. It prints nothing until a client connects.
@@ -55,7 +61,8 @@ Point `--directory` at your clone. Put the key in `env`.
       "env": {
         "RIOT_API_KEY":
           "RGAPI-...",
-        "TFT_LOCALE": "en_US"
+        "TFT_LOCALE":
+          "en_US"
       }
     }
   }
@@ -94,7 +101,9 @@ Point `--directory` at your clone. Put the key in `env`.
 {
   "name": "Ahri",
   "stars": 2,
-  "items": ["Spear of Shojin"]
+  "items": [
+    "Spear of Shojin"
+  ]
 }
 ```
 
@@ -134,7 +143,9 @@ A development key allows about 20 requests per second and 100 requests per 2 min
 `tests/test_core.py` checks routing and the match summary. It does not call Riot. GitHub Actions runs it on every push and pull request.
 
 ```bash
-uv run python -m unittest tests.test_core -q
+uv run python -m \
+unittest \
+tests.test_core -q
 ```
 
 ## License
