@@ -11,7 +11,7 @@ from riot_tft_mcp.summary import search_static, summarize_match
 
 mcp = MCPServer(
     "riot-tft",
-    version="0.1.0",
+    version="0.1.1",
     instructions=(
         "Personal Teamfight Tactics lookup with a Riot API key. "
         "Identify players as Riot ID Name#TAG. "

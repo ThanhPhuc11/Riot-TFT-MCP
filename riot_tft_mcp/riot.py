@@ -43,7 +43,7 @@ DIVISIONS = ("I", "II", "III", "IV")
 
 DDRAGON = "https://ddragon.leagueoflegends.com"
 # Cloudflare answers the default Python urllib agent with 403 error 1010.
-USER_AGENT = "riot-tft-mcp/0.1.0"
+USER_AGENT = "riot-tft-mcp/0.1.1"
 
 
 class RiotError(Exception):

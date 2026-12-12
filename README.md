@@ -19,7 +19,7 @@ Sources: [TFT docs](https://developer.riotgames.com/docs/tft), [API reference](h
 
 ## Install
 
-Python 3.11+ and [uv](https://docs.astral.sh/uv/). The current release is `v0.1.0`.
+Python 3.11+ and [uv](https://docs.astral.sh/uv/). The current release is `v0.1.1`.
 
 ```bash
 git clone \
@@ -28,7 +28,7 @@ ThanhPhuc11/\
 Riot-TFT-MCP.git
 cd Riot-TFT-MCP
 git switch --detach \
-v0.1.0
+v0.1.1
 uv sync
 ```
 
