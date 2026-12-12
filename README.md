@@ -30,20 +30,12 @@ Python 3.11+ and [uv](https://docs.astral.sh/uv/). The current release is `v0.1.
 
 Clone into a folder you will paste into the client config. These examples use `/path/repo` for that folder and `/path/uv` for the `uv` program. Replace both with full paths. Do not use `~`. Claude does not expand it.
 
-macOS and Linux, in bash or zsh:
-
 ```bash
-git clone \
-https://github.com/\
-ThanhPhuc11/\
-Riot-TFT-MCP.git
+git clone https://github.com/ThanhPhuc11/Riot-TFT-MCP.git
 cd Riot-TFT-MCP
-git switch --detach \
-v0.1.1
+git switch --detach v0.1.1
 uv sync
 ```
-
-On Windows, open Git Bash and run the same block. In PowerShell the line break is a backtick, not `\`.
 
 Find `uv`. A Dock or Start Menu app often cannot see the shell `PATH`, so the client needs the full program path.
 
@@ -61,10 +53,8 @@ The folder you pass as `--directory` must contain `pyproject.toml`.
 You can start the server by hand to see that it waits:
 
 ```bash
-export RIOT_API_KEY=\
-RGAPI-...
-uv run \
-riot-tft-mcp
+export RIOT_API_KEY=RGAPI-...
+uv run riot-tft-mcp
 ```
 
 A blank terminal means it is waiting for a client. It prints nothing until one connects. Quit it with Ctrl-C before you attach a client. The client starts its own process.
@@ -79,19 +69,11 @@ Use the same JSON for Claude Desktop and Cursor. If the file already has `mcpSer
 {
   "mcpServers": {
     "riot-tft": {
-      "command":
-        "/path/uv",
-      "args": [
-        "run",
-        "--directory",
-        "/path/repo",
-        "riot-tft-mcp"
-      ],
+      "command": "/path/uv",
+      "args": ["run", "--directory", "/path/repo", "riot-tft-mcp"],
       "env": {
-        "RIOT_API_KEY":
-          "RGAPI-...",
-        "TFT_LOCALE":
-          "en_US"
+        "RIOT_API_KEY": "RGAPI-...",
+        "TFT_LOCALE": "en_US"
       }
     }
   }
@@ -109,14 +91,10 @@ Cursor reads `~/.cursor/mcp.json` for every project, or `.cursor/mcp.json` insid
 Grok does not read that JSON. Add the server from a shell. This writes `~/.grok/config.toml`.
 
 ```bash
-grok mcp add \
-riot-tft \
--e RIOT_API_KEY=RGAPI-... \
--e TFT_LOCALE=en_US \
--- /path/uv run \
---directory \
-/path/repo \
-riot-tft-mcp
+grok mcp add riot-tft \
+  -e RIOT_API_KEY=RGAPI-... \
+  -e TFT_LOCALE=en_US \
+  -- /path/uv run --directory /path/repo riot-tft-mcp
 ```
 
 The same entry by hand:
@@ -158,8 +136,7 @@ A call to `tft_status` with platform `na1` is a good first check. `401` or `403`
   "summonerLevel": 42,
   "league": [
     {
-      "queueType":
-        "RANKED_TFT",
+      "queueType": "RANKED_TFT",
       "tier": "GOLD",
       "rank": "II",
       "leaguePoints": 48,
@@ -175,9 +152,7 @@ A call to `tft_status` with platform `na1` is a good first check. `401` or `403`
 {
   "name": "Ahri",
   "stars": 2,
-  "items": [
-    "Spear of Shojin"
-  ]
+  "items": ["Spear of Shojin"]
 }
 ```
 
@@ -217,9 +192,7 @@ A development key allows about 20 requests per second and 100 requests per 2 min
 Tests mock Riot. They do not use a key. CI runs them on Python 3.11 and 3.13 for pull requests and for `main`.
 
 ```bash
-uv run python -m \
-unittest discover \
--s tests -q
+uv run python -m unittest discover -s tests -q
 ```
 
 ## License
