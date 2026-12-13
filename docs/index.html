@@ -7,7 +7,10 @@
   <meta name="description" content="Riot TFT MCP is a Teamfight Tactics MCP server for the official Riot API. It returns rank, recent boards, matches, and a short ladder. You bring your own key.">
   <link rel="canonical" href="https://thanhphuc11.github.io/Riot-TFT-MCP/">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='28' fill='%230B1220'/%3E%3Cpolygon points='128,46 196,86 196,166 128,206 60,166 60,86' fill='none' stroke='%23C8AA6E' stroke-width='8'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='28' fill='%230F172A'/%3E%3Cpolygon points='128,46 196,86 196,166 128,206 60,166 60,86' fill='none' stroke='%23C8AA6E' stroke-width='8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <meta property="og:title" content="Riot TFT MCP — Teamfight Tactics MCP server">
   <meta property="og:description" content="Riot TFT MCP is a Teamfight Tactics MCP server for the official Riot API. It returns rank, recent boards, matches, and a short ladder. You bring your own key.">
   <meta property="og:url" content="https://thanhphuc11.github.io/Riot-TFT-MCP/">
@@ -31,83 +34,283 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1220;
-      --ink: #e7e2d6;
-      --muted: #b7b1a4;
-      --line: #243044;
-      --gold: #c8aa6e;
-      --link: #e2c98a;
+      --color-background: #020617;
+      --color-foreground: #f8fafc;
+      --color-card: #0e1223;
+      --color-muted: #94a3b8;
+      --color-border: #334155;
+      --color-accent: #c8aa6e;
+      --color-on-accent: #0f172a;
+      --color-link: #e7d3a1;
+      --color-teal: #7daba6;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+      --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+      background: var(--color-background);
+      color: var(--color-foreground);
+      font: 400 16px/1.6 var(--font-body);
     }
-    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-    a { color: var(--link); }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 0.75rem 0 0.5rem; }
-    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
-    p, li { color: var(--ink); }
-    .mark { display: block; }
-    .note, .muted { color: var(--muted); }
-    .note { margin: 0; font-size: 0.95rem; }
+    a { color: var(--color-link); cursor: pointer; }
+    a:hover { color: var(--color-foreground); }
+    a:focus-visible {
+      outline: 2px solid var(--color-foreground);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: var(--space-3);
+      top: -40px;
+      background: var(--color-foreground);
+      color: var(--color-on-accent);
+      padding: 8px 12px;
+    }
+    .skip:focus { top: var(--space-2); }
+    .page {
+      width: min(72rem, calc(100% - 32px));
+      margin: 0 auto;
+      padding: var(--space-5) 0 var(--space-6);
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .mark {
+      display: block;
+      border: 1px solid var(--color-accent);
+      border-radius: 8px;
+      background: #0f172a;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px;
+      color: var(--color-muted);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--color-foreground); }
+    .hero { max-width: 40rem; }
+    .eyebrow {
+      margin: 0 0 var(--space-2);
+      color: var(--color-accent);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .lede { margin: 0 0 var(--space-3); font-size: 1.125rem; }
+    .note { margin: 0 0 var(--space-4); color: var(--color-muted); max-width: 65ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: var(--space-4); }
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .button.primary {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+    .button.primary:hover { background: #d8be88; color: var(--color-on-accent); }
+    .button.secondary {
+      border: 1px solid var(--color-border);
+      color: var(--color-foreground);
+    }
+    .button.secondary:hover { border-color: var(--color-accent); }
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .facts li {
+      padding: 6px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      color: var(--color-muted);
+      font-size: 0.875rem;
+    }
+    .facts a { color: inherit; }
+    section { margin-top: var(--space-6); }
+    h2 {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+    .card {
+      margin: 0;
+      padding: var(--space-3);
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      transition: border-color 200ms ease;
+    }
+    .card:hover { border-color: var(--color-accent); }
+    .card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+    .card p { margin: 0; color: var(--color-foreground); }
     pre {
+      margin: 0;
       overflow-x: auto;
-      padding: 0.9rem 1rem;
-      background: #070c16;
-      border: 1px solid var(--line);
-      border-radius: 6px;
+      padding: var(--space-3);
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.55;
     }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); }
-    th { color: var(--gold); font-weight: 600; }
-    .wrap { overflow-x: auto; }
+    code { font-family: var(--font-mono); }
+    .panel p { margin: 0 0 var(--space-3); max-width: 65ch; }
+    footer {
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-muted);
+    }
+    footer p { margin: 0; max-width: 65ch; overflow-wrap: anywhere; }
+    @media (min-width: 768px) {
+      .page { width: min(72rem, calc(100% - 64px)); }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button, .card { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <svg class="mark" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="Riot TFT MCP">
-      <rect width="256" height="256" rx="28" fill="#0B1220"/>
-      <polygon points="128,46 196,86 196,166 128,206 60,166 60,86" fill="none" stroke="#C8AA6E" stroke-width="8"/>
-      <polygon points="128,78 168,102 168,150 128,174 88,150 88,102" fill="none" stroke="#3D6F6A" stroke-width="6"/>
-    </svg>
-    <h1>Riot TFT MCP</h1>
-    <p>Riot TFT MCP is a Teamfight Tactics MCP server for the official Riot API. An agent calls a tool. The server returns rank, recent boards, matches, and a short ladder.</p>
-    <p class="note">Unofficial project. Not affiliated with Riot Games. You bring a personal API key. A development key expires after 24 hours.</p>
-    <p class="muted">Release v0.1.1 · Python 3.11+ · stdio · <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP/blob/main/LICENSE">MIT</a></p>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="#content">
+        <svg class="mark" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 256 256" aria-hidden="true">
+          <rect width="256" height="256" fill="#0F172A"/>
+          <polygon points="128,46 196,86 196,166 128,206 60,166 60,86" fill="none" stroke="#C8AA6E" stroke-width="8"/>
+          <polygon points="128,78 168,102 168,150 128,174 88,150 88,102" fill="none" stroke="#7DABA6" stroke-width="6"/>
+        </svg>
+        Riot TFT MCP
+      </a>
+      <nav aria-label="On this page">
+        <a href="#tools">Tools</a>
+        <a href="#install">Install</a>
+        <a href="#example">Example</a>
+      </nav>
+    </header>
+    <main id="content">
+      <div class="hero">
+        <p class="eyebrow">Unofficial · Riot API</p>
+        <h1>Riot TFT MCP</h1>
+        <p class="lede">A Teamfight Tactics MCP server for the official Riot API. An agent calls a tool. The server returns rank, recent boards, matches, and a short ladder.</p>
+        <p class="note">Not affiliated with Riot Games. You bring a personal API key. A development key expires after 24 hours.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/ThanhPhuc11/Riot-TFT-MCP#install">Install guide</a>
+          <a class="button secondary" href="https://github.com/ThanhPhuc11/Riot-TFT-MCP">Source</a>
+        </div>
+        <ul class="facts">
+          <li>v0.1.1</li>
+          <li>Python 3.11+</li>
+          <li>stdio</li>
+          <li><a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP/blob/main/LICENSE">MIT</a></li>
+        </ul>
+      </div>
 
-    <h2>Install</h2>
-    <p>Python 3.11+ and <a href="https://docs.astral.sh/uv/">uv</a>. Client setup for Claude Code, Codex, Antigravity, and Grok is in the <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP#install">README</a>.</p>
-    <pre><code>git clone https://github.com/ThanhPhuc11/Riot-TFT-MCP.git
+      <section id="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>tft_player</h3>
+            <p>Riot ID <code>Name#TAG</code> to puuid, level, and rank.</p>
+          </article>
+          <article class="card">
+            <h3>tft_recent_matches</h3>
+            <p>Last 1–10 games, and that player's board.</p>
+          </article>
+          <article class="card">
+            <h3>tft_match</h3>
+            <p>One match id, such as <code>VN2_123</code>, for all eight players.</p>
+          </article>
+          <article class="card">
+            <h3>tft_ladder</h3>
+            <p>Challenger, one tier page, or the Hyper Roll top. At most 25 rows.</p>
+          </article>
+          <article class="card">
+            <h3>tft_status</h3>
+            <p>Incidents and maintenance for one shard.</p>
+          </article>
+          <article class="card">
+            <h3>tft_in_game</h3>
+            <p>Whether this player is in a game. It does not list opponents.</p>
+          </article>
+          <article class="card">
+            <h3>tft_static</h3>
+            <p>A champion, trait, item, augment, or queue from Data Dragon.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="install" class="panel" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <p>Python 3.11+ and <a href="https://docs.astral.sh/uv/">uv</a>. Client setup for Claude Code, Codex, Antigravity, and Grok is in the install guide.</p>
+        <pre><code>git clone https://github.com/ThanhPhuc11/Riot-TFT-MCP.git
 cd Riot-TFT-MCP
 git switch --detach v0.1.1
 uv sync</code></pre>
+      </section>
 
-    <h2>Tools</h2>
-    <div class="wrap">
-      <table>
-        <thead>
-          <tr><th>Tool</th><th>Returns</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>tft_player</code></td><td>Riot ID <code>Name#TAG</code> to puuid, level, and rank.</td></tr>
-          <tr><td><code>tft_recent_matches</code></td><td>Last 1–10 games, and that player's board.</td></tr>
-          <tr><td><code>tft_match</code></td><td>One match id, such as <code>VN2_123</code>, for all eight players.</td></tr>
-          <tr><td><code>tft_ladder</code></td><td>Challenger, one tier page, or the Hyper Roll top. At most 25 rows.</td></tr>
-          <tr><td><code>tft_status</code></td><td>Incidents and maintenance for one shard.</td></tr>
-          <tr><td><code>tft_in_game</code></td><td>Whether this player is in a game. It does not list opponents.</td></tr>
-          <tr><td><code>tft_static</code></td><td>A champion, trait, item, augment, or queue from Data Dragon.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2>Example</h2>
-    <p><code>tft_player</code> for <code>Player#TFT</code> on <code>vn2</code>. These values are an example, not a live player.</p>
-    <pre><code>{
+      <section id="example" class="panel" aria-labelledby="example-title">
+        <h2 id="example-title">Example</h2>
+        <p><code>tft_player</code> for <code>Player#TFT</code> on <code>vn2</code>. These values are an example, not a live player.</p>
+        <pre><code>{
   "gameName": "Player",
   "tagLine": "TFT",
   "platform": "VN2",
@@ -123,9 +326,11 @@ uv sync</code></pre>
     }
   ]
 }</code></pre>
-
-    <h2>Source</h2>
-    <p>Code: <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP">github.com/ThanhPhuc11/Riot-TFT-MCP</a>. Riot docs: <a href="https://developer.riotgames.com/docs/tft">Teamfight Tactics</a>, <a href="https://developer.riotgames.com/apis">API reference</a>.</p>
-  </main>
+      </section>
+    </main>
+    <footer>
+      <p>Code: <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP">github.com/ThanhPhuc11/Riot-TFT-MCP</a>. Riot docs: <a href="https://developer.riotgames.com/docs/tft">Teamfight Tactics</a>, <a href="https://developer.riotgames.com/apis">API reference</a>. Listed on <a href="https://glama.ai/mcp/servers/ThanhPhuc11/Riot-TFT-MCP">Glama</a> and <a href="https://mcpservers.org/servers/thanhphuc11/riot-tft-mcp">Awesome MCP Servers</a>.</p>
+    </footer>
+  </div>
 </body>
 </html>
