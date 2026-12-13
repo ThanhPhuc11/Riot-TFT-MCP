@@ -222,6 +222,8 @@ uv run python -m unittest discover -s tests -q
 
 [Glama](https://glama.ai/mcp/servers/ThanhPhuc11/Riot-TFT-MCP) lists this server. Browse the tools, check the quality score, and test it in the [MCP Inspector](https://glama.ai/mcp/inspector) before you install.
 
+[Awesome MCP Servers](https://mcpservers.org/servers/thanhphuc11/riot-tft-mcp) lists it too.
+
 ## License
 
 The code is [MIT](LICENSE). Riot's own terms still cover the API, the game data, and your key.
