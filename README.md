@@ -1,6 +1,6 @@
 # <img src="assets/mark.png" width="48" height="48" alt=""> Riot TFT MCP
 
-MCP server for [Teamfight Tactics](https://developer.riotgames.com/docs/tft). An agent calls a tool. The server calls the official Riot API and returns a short result.
+Riot TFT MCP is an MCP server for [Teamfight Tactics](https://developer.riotgames.com/docs/tft). An agent calls a tool. The server calls the official Riot API and returns rank, recent boards, matches, and a short ladder.
 
 <p>
   <a href="https://github.com/ThanhPhuc11/Riot-TFT-MCP/releases/latest"><img src="https://img.shields.io/github/v/release/ThanhPhuc11/Riot-TFT-MCP?label=release&color=C8AA6E" alt="release"></a>
